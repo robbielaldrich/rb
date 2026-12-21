@@ -46,8 +46,8 @@ func ParseAxis(s string) (Axis, error) {
 // given axis: every card no copy of is held (AxisSet), or every card held in
 // fewer than the copies a deck may run (AxisPlayset).
 //
-// With no filters the whole catalog is measured; a set label or a domain
-// narrows it, for the common case of finishing off one set.
+// With no filters the whole catalog is measured; a set label, a domain or a
+// rarity narrows it, for the common case of finishing off one set.
 //
 // Only the cards a set prints at their own number are wanted here. Alternate
 // arts, overnumbered copies and signatures are chase printings rather than

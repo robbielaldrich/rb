@@ -11,13 +11,13 @@ import (
 func testCards() []cards.Card {
 	return []cards.Card{
 		{Name: "Astral Heron", RiftboundID: "ven-044-166", Set: cards.CardSet{SetID: "ven"},
-			Classification: cards.Classification{Domain: []string{"Chaos"}}},
+			Classification: cards.Classification{Domain: []string{"Chaos"}, Rarity: "Common"}},
 		{Name: "Fleetfeather Trapper", RiftboundID: "ven-021-166", Set: cards.CardSet{SetID: "ven"},
-			Classification: cards.Classification{Domain: []string{"Fury", "Body"}}},
+			Classification: cards.Classification{Domain: []string{"Fury", "Body"}, Rarity: "Uncommon"}},
 		{Name: "Defy", RiftboundID: "ogn-045-298", Set: cards.CardSet{SetID: "ogn"},
-			Classification: cards.Classification{Domain: []string{"Chaos"}}},
+			Classification: cards.Classification{Domain: []string{"Chaos"}, Rarity: "Common"}},
 		{Name: "Mischievous Marai", RiftboundID: "unl-003-219", Set: cards.CardSet{SetID: "unl"},
-			Classification: cards.Classification{Domain: []string{"Mind"}}},
+			Classification: cards.Classification{Domain: []string{"Mind"}, Rarity: "Epic"}},
 	}
 }
 
@@ -29,7 +29,7 @@ func ids(cs []cards.Card) []string {
 	return out
 }
 
-func TestNarrowFiltersOnSetsAndDomains(t *testing.T) {
+func TestNarrowFiltersOnSetsDomainsAndRarities(t *testing.T) {
 	for _, tc := range []struct {
 		filters   []string
 		wantIDs   []string
@@ -44,6 +44,9 @@ func TestNarrowFiltersOnSetsAndDomains(t *testing.T) {
 		{[]string{"chaos", "ven"}, []string{"ven-044-166"}, "CHAOS VEN"},
 		// A card counts as being in every one of its domains.
 		{[]string{"body"}, []string{"ven-021-166"}, "BODY"},
+		{[]string{"common"}, []string{"ven-044-166", "ogn-045-298"}, "COMMON"},
+		{[]string{"ven", "uncommon"}, []string{"ven-021-166"}, "VEN UNCOMMON"},
+		{[]string{"Epic", "unl", "mind"}, []string{"unl-003-219"}, "EPIC UNL MIND"},
 	} {
 		got, scope, err := narrow(testCards(), tc.filters)
 		if err != nil {
@@ -61,9 +64,9 @@ func TestNarrowFiltersOnSetsAndDomains(t *testing.T) {
 func TestNarrowRejectsUnknownLabel(t *testing.T) {
 	_, _, err := narrow(testCards(), []string{"nope"})
 	if err == nil {
-		t.Fatal("want an error for a label that is neither a set nor a domain")
+		t.Fatal("want an error for a label that is not a set, a domain or a rarity")
 	}
-	for _, want := range []string{`"NOPE"`, "OGN", "UNL", "VEN", "CHAOS", "MIND"} {
+	for _, want := range []string{`"NOPE"`, "OGN", "UNL", "VEN", "CHAOS", "MIND", "COMMON", "EPIC"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("error %q doesn't mention %s", err, want)
 		}

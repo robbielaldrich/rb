@@ -16,8 +16,8 @@ import (
 // RunEditor loads the catalog and collection and hands them to the
 // interactive editor, which writes each change through as it is made.
 //
-// With no filters the whole catalog is searched; a set label or a domain
-// narrows the search to it, for the common case of entering a stack of cards
+// With no filters the whole catalog is searched; a set label, a domain or a
+// rarity narrows the search to it, for the common case of entering a stack of cards
 // from one box or one pile.
 //
 // On the way out it rewrites the summary data the collection page reads, if
@@ -54,16 +54,19 @@ func RunEditor(collectionPath, catalogPath, dataPath string, filters []string) e
 	return nil
 }
 
-// narrow keeps only the cards matching every filter, each of which names
-// either a set or a domain, in whichever order they were given. It returns
+// narrow keeps only the cards matching every filter, each of which names a
+// set, a domain or a rarity, in whichever order they were given. It returns
 // the surviving cards and a label for the prompt.
 //
 // A filter matching neither is refused here, before the editor opens, rather
 // than leaving the user to wonder why nothing they type matches.
 func narrow(cs []cards.Card, filters []string) ([]cards.Card, string, error) {
-	sets, domains := map[string]bool{}, map[string]bool{}
+	sets, domains, rarities := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for _, c := range cs {
 		sets[strings.ToUpper(c.Set.SetID)] = true
+		if c.Classification.Rarity != "" {
+			rarities[strings.ToUpper(c.Classification.Rarity)] = true
+		}
 		for _, d := range c.Classification.Domain {
 			domains[strings.ToUpper(d)] = true
 		}
@@ -81,9 +84,11 @@ func narrow(cs []cards.Card, filters []string) ([]cards.Card, string, error) {
 					return strings.EqualFold(d, f)
 				})
 			})
+		case rarities[f]:
+			cs = keep(cs, func(c cards.Card) bool { return strings.EqualFold(c.Classification.Rarity, f) })
 		default:
-			return nil, "", fmt.Errorf("%q is neither a set nor a domain, known sets: %s, known domains: %s",
-				f, labels(sets), labels(domains))
+			return nil, "", fmt.Errorf("%q is not a set, a domain or a rarity, known sets: %s, known domains: %s, known rarities: %s",
+				f, labels(sets), labels(domains), labels(rarities))
 		}
 		scope = append(scope, f)
 	}

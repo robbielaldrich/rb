@@ -3,14 +3,14 @@ download-cards:
     go run ./cmd/rb download-cards -out cards/
 
 collect *filters:
-    # filters are set labels and domains, in any order: `just collect VEN chaos`
+    # filters are set labels, domains and rarities, in any order: `just collect UNL common`
     go run ./cmd/rb collect -catalog-file cards/cards.json -collection-file collection/collection.json {{filters}}
 
 collection-stats:
     go run ./cmd/rb collection-stats -catalog-file cards/cards.json -collection-file collection/collection.json
 
 missing *filters:
-    # filters are set labels and domains, in any order: `just missing VEN chaos`
+    # filters are set labels, domains and rarities, in any order: `just missing VEN chaos epic`
     go run ./cmd/rb missing -catalog-file cards/cards.json -collection-file collection/collection.json {{filters}}
 
 # the rulings block stops to review any rulings not yet decided on: `just gen-anki -only rulings`
