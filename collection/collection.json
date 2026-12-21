@@ -3885,32 +3885,48 @@
       "name": "Fresh Beans",
       "number": "11/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:56:27.894998997-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:48:16.951659-08:00"
     },
     {
       "riftbound_id": "unl-012-219",
       "name": "Lord Broadmane",
       "number": "12/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:07:10.004044346-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:45:53.73097-08:00"
+    },
+    {
+      "riftbound_id": "unl-013-219",
+      "name": "Lotus Trap",
+      "number": "13/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:49:04.910425-08:00"
+    },
+    {
+      "riftbound_id": "unl-014-219",
+      "name": "Monster Harpoon",
+      "number": "14/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:47:59.743853-08:00"
     },
     {
       "riftbound_id": "unl-015-219",
       "name": "Right of Conquest",
       "number": "15/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:19:43.255936321-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:49:21.74039-08:00"
     },
     {
       "riftbound_id": "unl-016-219",
       "name": "Scorchclaw",
       "number": "16/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:05:04.075065657-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:44:15.301619-08:00"
     },
     {
       "riftbound_id": "unl-016p-219",
@@ -3919,6 +3935,22 @@
       "set_id": "UNL",
       "quantity": 1,
       "updated_at": "2026-09-05T17:25:27.330102157-07:00"
+    },
+    {
+      "riftbound_id": "unl-017-219",
+      "name": "Square Up",
+      "number": "17/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:48:40.183017-08:00"
+    },
+    {
+      "riftbound_id": "unl-018-219",
+      "name": "Yeti Brawler",
+      "number": "18/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:48:45.303172-08:00"
     },
     {
       "riftbound_id": "unl-019-219",
@@ -4033,28 +4065,68 @@
       "updated_at": "2026-12-21T15:40:00.843217-08:00"
     },
     {
+      "riftbound_id": "unl-041-219",
+      "name": "Allay - Eager Admirer",
+      "number": "41/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:46:19.169677-08:00"
+    },
+    {
       "riftbound_id": "unl-042-219",
       "name": "Back Off",
       "number": "42/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:22:05.123781159-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:46:59.97148-08:00"
     },
     {
       "riftbound_id": "unl-043-219",
       "name": "Enthusiastic Promoter",
       "number": "43/219",
       "set_id": "UNL",
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:48:55.77516-08:00"
+    },
+    {
+      "riftbound_id": "unl-044-219",
+      "name": "Flurry of Feathers",
+      "number": "44/219",
+      "set_id": "UNL",
       "quantity": 2,
-      "updated_at": "2026-08-23T14:26:00.491463868-07:00"
+      "updated_at": "2026-12-21T15:49:18.666619-08:00"
     },
     {
       "riftbound_id": "unl-045-219",
       "name": "Forgotten Signpost",
       "number": "45/219",
       "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:22.973707-08:00"
+    },
+    {
+      "riftbound_id": "unl-046-219",
+      "name": "Friendship",
+      "number": "46/219",
+      "set_id": "UNL",
       "quantity": 1,
-      "updated_at": "2026-08-23T14:17:54.429482992-07:00"
+      "updated_at": "2026-12-21T15:44:52.941163-08:00"
+    },
+    {
+      "riftbound_id": "unl-047-219",
+      "name": "Mosstomper",
+      "number": "47/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:19.426152-08:00"
+    },
+    {
+      "riftbound_id": "unl-048-219",
+      "name": "Trevor Snoozebottom",
+      "number": "48/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:49:02.219008-08:00"
     },
     {
       "riftbound_id": "unl-049-219",
@@ -4181,32 +4253,32 @@
       "name": "Chakram Dancer",
       "number": "71/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:25:02.448026031-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:47:28.804645-08:00"
     },
     {
       "riftbound_id": "unl-072-219",
       "name": "Crescent Strike",
       "number": "72/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:46.874519802-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:50:08.344864-08:00"
     },
     {
       "riftbound_id": "unl-073-219",
       "name": "Deadly Flourish",
       "number": "73/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-11-09T22:26:19.430551-08:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:47:13.858728-08:00"
     },
     {
       "riftbound_id": "unl-075-219",
       "name": "Gustwalker",
       "number": "75/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:19:47.968786566-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:03.11558-08:00"
     },
     {
       "riftbound_id": "unl-075p-219",
@@ -4217,12 +4289,28 @@
       "updated_at": "2026-09-05T17:25:46.713860974-07:00"
     },
     {
+      "riftbound_id": "unl-076-219",
+      "name": "Petal Pixie",
+      "number": "76/219",
+      "set_id": "UNL",
+      "quantity": 1,
+      "updated_at": "2026-12-21T15:44:29.592035-08:00"
+    },
+    {
+      "riftbound_id": "unl-077-219",
+      "name": "Soul Shepherd",
+      "number": "77/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:37.099092-08:00"
+    },
+    {
       "riftbound_id": "unl-078-219",
       "name": "Sprite Fountain",
       "number": "78/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-09-05T13:01:52.945237564-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:45:45.533643-08:00"
     },
     {
       "riftbound_id": "unl-079-219",
@@ -4369,36 +4457,44 @@
       "updated_at": "2026-12-21T15:40:50.581408-08:00"
     },
     {
+      "riftbound_id": "unl-101-219",
+      "name": "Call to Battle",
+      "number": "101/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:59.003778-08:00"
+    },
+    {
       "riftbound_id": "unl-102-219",
       "name": "Crowd Favorite",
       "number": "102/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:21:55.819066227-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:49:52.233716-08:00"
     },
     {
       "riftbound_id": "unl-103-219",
       "name": "Disposal Order",
       "number": "103/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-11-09T22:26:15.38066-08:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:46:09.902012-08:00"
     },
     {
       "riftbound_id": "unl-104-219",
       "name": "Gentle Gemdragon",
       "number": "104/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-11-15T22:33:12.106216-08:00"
+      "quantity": 6,
+      "updated_at": "2026-12-21T15:49:28.423514-08:00"
     },
     {
       "riftbound_id": "unl-105-219",
       "name": "Imposing Challenger",
       "number": "105/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:04:55.68276534-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:49:24.96342-08:00"
     },
     {
       "riftbound_id": "unl-106-219",
@@ -4409,12 +4505,28 @@
       "updated_at": "2026-11-15T22:35:56.093029-08:00"
     },
     {
+      "riftbound_id": "unl-107-219",
+      "name": "Stare Down",
+      "number": "107/219",
+      "set_id": "UNL",
+      "quantity": 1,
+      "updated_at": "2026-12-21T15:45:08.761179-08:00"
+    },
+    {
       "riftbound_id": "unl-107p-219",
       "name": "Stare Down (Unleashed Nexus Night Promo)",
       "number": "107p/219",
       "set_id": "UNL",
       "quantity": 1,
       "updated_at": "2026-09-05T17:25:18.826239013-07:00"
+    },
+    {
+      "riftbound_id": "unl-108-219",
+      "name": "Wily Newtfish",
+      "number": "108/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:25.666069-08:00"
     },
     {
       "riftbound_id": "unl-109-219",
@@ -4537,36 +4649,60 @@
       "updated_at": "2026-08-23T14:07:21.433887538-07:00"
     },
     {
+      "riftbound_id": "unl-131-219",
+      "name": "Abandon",
+      "number": "131/219",
+      "set_id": "UNL",
+      "quantity": 1,
+      "updated_at": "2026-12-21T15:46:38.114975-08:00"
+    },
+    {
       "riftbound_id": "unl-132-219",
       "name": "Angler Beast",
       "number": "132/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:07:02.692040732-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:45:59.360302-08:00"
     },
     {
       "riftbound_id": "unl-133-219",
       "name": "Blast Cone",
       "number": "133/219",
       "set_id": "UNL",
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:46:54.061721-08:00"
+    },
+    {
+      "riftbound_id": "unl-134-219",
+      "name": "Existential Dread",
+      "number": "134/219",
+      "set_id": "UNL",
       "quantity": 2,
-      "updated_at": "2026-08-23T14:25:12.304583852-07:00"
+      "updated_at": "2026-12-21T15:48:33.685351-08:00"
     },
     {
       "riftbound_id": "unl-135-219",
       "name": "Insightful Investigator",
       "number": "135/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:20:50.445833418-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:44:12.67556-08:00"
     },
     {
       "riftbound_id": "unl-136-219",
       "name": "Scryer's Bloom",
       "number": "136/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-11-09T22:25:54.745399-08:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:48:28.188284-08:00"
+    },
+    {
+      "riftbound_id": "unl-137-219",
+      "name": "Sinister Poro",
+      "number": "137/219",
+      "set_id": "UNL",
+      "quantity": 1,
+      "updated_at": "2026-12-21T15:44:34.631245-08:00"
     },
     {
       "riftbound_id": "unl-137p-219",
@@ -4575,6 +4711,14 @@
       "set_id": "UNL",
       "quantity": 1,
       "updated_at": "2026-09-05T17:25:09.194263125-07:00"
+    },
+    {
+      "riftbound_id": "unl-138-219",
+      "name": "The List",
+      "number": "138/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:47.812475-08:00"
     },
     {
       "riftbound_id": "unl-139-219",
@@ -4693,24 +4837,64 @@
       "name": "Divining Shells",
       "number": "161/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:25:06.864360204-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:48:52.953083-08:00"
     },
     {
       "riftbound_id": "unl-162-219",
       "name": "Enthralling Protector",
       "number": "162/219",
       "set_id": "UNL",
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:47:19.898741-08:00"
+    },
+    {
+      "riftbound_id": "unl-163-219",
+      "name": "Mageseeker Investigator",
+      "number": "163/219",
+      "set_id": "UNL",
       "quantity": 2,
-      "updated_at": "2026-08-23T14:06:05.611552711-07:00"
+      "updated_at": "2026-12-21T15:48:31.060245-08:00"
+    },
+    {
+      "riftbound_id": "unl-164-219",
+      "name": "Safety Inspector",
+      "number": "164/219",
+      "set_id": "UNL",
+      "quantity": 1,
+      "updated_at": "2026-12-21T15:49:11.147009-08:00"
     },
     {
       "riftbound_id": "unl-165-219",
       "name": "Shadow's Call",
       "number": "165/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:18:42.985298453-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:50:05.703128-08:00"
+    },
+    {
+      "riftbound_id": "unl-166-219",
+      "name": "Stalking Wolf",
+      "number": "166/219",
+      "set_id": "UNL",
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:55.317856-08:00"
+    },
+    {
+      "riftbound_id": "unl-167-219",
+      "name": "Starhound",
+      "number": "167/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:48:50.432835-08:00"
+    },
+    {
+      "riftbound_id": "unl-168-219",
+      "name": "Undying Loyalty",
+      "number": "168/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:47:54.942219-08:00"
     },
     {
       "riftbound_id": "unl-169-219",
@@ -4837,96 +5021,120 @@
       "name": "Abandoned Hall",
       "number": "205/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:04:59.579097242-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:46:12.073945-08:00"
     },
     {
       "riftbound_id": "unl-206-219",
       "name": "Altar of Blood",
       "number": "206/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:17:47.273608608-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:49:14.631822-08:00"
+    },
+    {
+      "riftbound_id": "unl-207-219",
+      "name": "Amateur Recital",
+      "number": "207/219",
+      "set_id": "UNL",
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:50:11.218327-08:00"
     },
     {
       "riftbound_id": "unl-208-219",
       "name": "Black Flame Altar",
       "number": "208/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:57:50.135427207-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:48.841517-08:00"
     },
     {
       "riftbound_id": "unl-209-219",
       "name": "Dusk Rose Lab",
       "number": "209/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-09-26T12:34:49.809738956-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:37.283576-08:00"
     },
     {
       "riftbound_id": "unl-210-219",
       "name": "Forbidding Waste",
       "number": "210/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:05:55.379371316-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:59.443716-08:00"
     },
     {
       "riftbound_id": "unl-211-219",
       "name": "Forgotten Library",
       "number": "211/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:56:22.879429108-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:47:40.306121-08:00"
     },
     {
       "riftbound_id": "unl-212-219",
       "name": "Frozen Fortress",
       "number": "212/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:18:49.050683488-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:45:56.343196-08:00"
+    },
+    {
+      "riftbound_id": "unl-213-219",
+      "name": "Gardens of Becoming",
+      "number": "213/219",
+      "set_id": "UNL",
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:31.284211-08:00"
+    },
+    {
+      "riftbound_id": "unl-214-219",
+      "name": "Ripper's Bay",
+      "number": "214/219",
+      "set_id": "UNL",
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:47:57.346147-08:00"
     },
     {
       "riftbound_id": "unl-215-219",
       "name": "Star Spring",
       "number": "215/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-09-06T12:47:46.963977536-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:49:34.638661-08:00"
     },
     {
       "riftbound_id": "unl-216-219",
       "name": "The Academy",
       "number": "216/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:50:50.846091088-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:46:56.932606-08:00"
     },
     {
       "riftbound_id": "unl-217-219",
       "name": "Trapping Grounds",
       "number": "217/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:20:54.493689692-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:50:03.001769-08:00"
     },
     {
       "riftbound_id": "unl-218-219",
       "name": "Valley of Idols",
       "number": "218/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:17:50.748903623-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:46:51.233101-08:00"
     },
     {
       "riftbound_id": "unl-219-219",
       "name": "Vaults of Helia",
       "number": "219/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:51.098651215-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:49:45.451437-08:00"
     },
     {
       "riftbound_id": "ven-001-166",

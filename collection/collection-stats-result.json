@@ -91,11 +91,11 @@
       "set": "UNL",
       "label": "Unleashed",
       "cards": {
-        "owned": 134,
+        "owned": 158,
         "total": 225
       },
       "playset": {
-        "owned": 44,
+        "owned": 63,
         "total": 198
       },
       "alternate_art": {
@@ -138,11 +138,11 @@
   ],
   "total": {
     "cards": {
-      "owned": 750,
+      "owned": 774,
       "total": 1117
     },
     "playset": {
-      "owned": 372,
+      "owned": 391,
       "total": 985
     },
     "alternate_art": {
