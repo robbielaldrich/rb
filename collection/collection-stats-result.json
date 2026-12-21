@@ -91,15 +91,15 @@
       "set": "UNL",
       "label": "Unleashed",
       "cards": {
-        "owned": 158,
+        "owned": 186,
         "total": 225
       },
       "playset": {
-        "owned": 63,
+        "owned": 66,
         "total": 198
       },
       "alternate_art": {
-        "owned": 3,
+        "owned": 5,
         "total": 36
       },
       "overnumbered": {
@@ -138,15 +138,15 @@
   ],
   "total": {
     "cards": {
-      "owned": 774,
+      "owned": 802,
       "total": 1117
     },
     "playset": {
-      "owned": 391,
+      "owned": 394,
       "total": 985
     },
     "alternate_art": {
-      "owned": 24,
+      "owned": 26,
       "total": 155
     },
     "overnumbered": {
