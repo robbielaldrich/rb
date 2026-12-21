@@ -3805,8 +3805,8 @@
       "name": "Arena Kingpin",
       "number": "1/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:20:23.643282375-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:15.893194-08:00"
     },
     {
       "riftbound_id": "unl-002-219",
@@ -3821,24 +3821,24 @@
       "name": "Mischievous Marai",
       "number": "3/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:19:39.06371012-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:39:08.846526-08:00"
     },
     {
       "riftbound_id": "unl-004-219",
       "name": "Prepared Neophyte",
       "number": "4/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:20:10.994174521-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:27.277363-08:00"
     },
     {
       "riftbound_id": "unl-005-219",
       "name": "Revna the Lorekeeper",
       "number": "5/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:55:02.615298451-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:39:30.682052-08:00"
     },
     {
       "riftbound_id": "unl-006-219",
@@ -3853,24 +3853,24 @@
       "name": "Smite",
       "number": "7/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:25:31.121570329-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:40:39.573496-08:00"
     },
     {
       "riftbound_id": "unl-008-219",
       "name": "Towering Pairofant",
       "number": "8/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:07:45.580498158-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:41:27.870235-08:00"
     },
     {
       "riftbound_id": "unl-009-219",
       "name": "Upstage Comedy",
       "number": "9/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:05:25.619071111-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:55.660789-08:00"
     },
     {
       "riftbound_id": "unl-009p-219",
@@ -3949,16 +3949,16 @@
       "name": "Combat Experience",
       "number": "31/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:54:35.790941666-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:41:08.056079-08:00"
     },
     {
       "riftbound_id": "unl-032-219",
       "name": "Double Trouble",
       "number": "32/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:14.068995685-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:39:53.418438-08:00"
     },
     {
       "riftbound_id": "unl-033-219",
@@ -3973,24 +3973,24 @@
       "name": "Herald of Spring",
       "number": "34/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:18:15.591386053-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:28.708646-08:00"
     },
     {
       "riftbound_id": "unl-035-219",
       "name": "Monch",
       "number": "35/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-08-23T14:25:26.545233956-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:40:57.013101-08:00"
     },
     {
       "riftbound_id": "unl-036-219",
       "name": "Mutated Mouser",
       "number": "36/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:25:39.890252528-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:44.337358-08:00"
     },
     {
       "riftbound_id": "unl-036p-219",
@@ -4005,24 +4005,32 @@
       "name": "Shadow Watcher",
       "number": "37/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:19:21.38181917-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:40:24.266963-08:00"
     },
     {
       "riftbound_id": "unl-038-219",
       "name": "Skyward Strike",
       "number": "38/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:20:19.651090798-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:39:06.206112-08:00"
     },
     {
       "riftbound_id": "unl-039-219",
       "name": "Soul Sword",
       "number": "39/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:07:40.652297305-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:41:24.238522-08:00"
+    },
+    {
+      "riftbound_id": "unl-040-219",
+      "name": "Wuju Apprentice",
+      "number": "40/219",
+      "set_id": "UNL",
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:40:00.843217-08:00"
     },
     {
       "riftbound_id": "unl-042-219",
@@ -4085,8 +4093,8 @@
       "name": "Downstage Dramatics",
       "number": "61/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:24.264574433-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:05.719773-08:00"
     },
     {
       "riftbound_id": "unl-062-219",
@@ -4117,8 +4125,8 @@
       "name": "Icevale Archer",
       "number": "65/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:18:23.472196654-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:13.761078-08:00"
     },
     {
       "riftbound_id": "unl-065p-219",
@@ -4133,24 +4141,24 @@
       "name": "Moonlight Affliction",
       "number": "66/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:06:24.203437658-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:59.323021-08:00"
     },
     {
       "riftbound_id": "unl-067-219",
       "name": "Ruined Rex",
       "number": "67/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-09-06T12:52:57.037969266-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:40:28.959354-08:00"
     },
     {
       "riftbound_id": "unl-068-219",
       "name": "Spectral Centaur",
       "number": "68/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:57:21.060562288-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:46.479481-08:00"
     },
     {
       "riftbound_id": "unl-069-219",
@@ -4277,16 +4285,16 @@
       "name": "Concentrate",
       "number": "91/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:54:31.862733031-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:38:36.341189-08:00"
     },
     {
       "riftbound_id": "unl-092-219",
       "name": "Demacian Diplomat",
       "number": "92/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:22:08.932304806-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:41:17.69706-08:00"
     },
     {
       "riftbound_id": "unl-093-219",
@@ -4309,40 +4317,40 @@
       "name": "Gemhand Hunter",
       "number": "94/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:06:16.683792388-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:40:33.613797-08:00"
     },
     {
       "riftbound_id": "unl-095-219",
       "name": "Grim Resolve",
       "number": "95/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:25:16.200679179-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:41:30.142008-08:00"
     },
     {
       "riftbound_id": "unl-096-219",
       "name": "Hunter's Machete",
       "number": "96/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:19:58.34529999-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:36.20261-08:00"
     },
     {
       "riftbound_id": "unl-097-219",
       "name": "Kinkou Initiate",
       "number": "97/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:01.998514203-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:38:52.683757-08:00"
     },
     {
       "riftbound_id": "unl-098-219",
       "name": "Targonian Visionary",
       "number": "98/219",
       "set_id": "UNL",
-      "quantity": 4,
-      "updated_at": "2026-08-23T14:19:00.235705611-07:00"
+      "quantity": 6,
+      "updated_at": "2026-12-21T15:39:47.024974-08:00"
     },
     {
       "riftbound_id": "unl-099-219",
@@ -4350,15 +4358,15 @@
       "number": "99/219",
       "set_id": "UNL",
       "quantity": 1,
-      "updated_at": "2026-08-23T13:58:00.679998008-07:00"
+      "updated_at": "2026-12-21T15:41:03.920577-08:00"
     },
     {
       "riftbound_id": "unl-100-219",
       "name": "Voracious Gromp",
       "number": "100/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:05:14.602986673-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:40:50.581408-08:00"
     },
     {
       "riftbound_id": "unl-102-219",
@@ -4453,8 +4461,8 @@
       "name": "Bewitching Spirit",
       "number": "121/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:22:19.412527385-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:40:35.458612-08:00"
     },
     {
       "riftbound_id": "unl-122-219",
@@ -4469,32 +4477,32 @@
       "name": "Evershade Stalker",
       "number": "123/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:56:42.831729762-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:40:52.669193-08:00"
     },
     {
       "riftbound_id": "unl-124-219",
       "name": "Isolate",
       "number": "124/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:25:23.177108024-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:19.241489-08:00"
     },
     {
       "riftbound_id": "unl-125-219",
       "name": "Lunar Boon",
       "number": "125/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-08-23T14:19:08.972614517-07:00"
+      "quantity": 5,
+      "updated_at": "2026-12-21T15:41:13.001043-08:00"
     },
     {
       "riftbound_id": "unl-126-219",
       "name": "Megatusk",
       "number": "126/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:21:10.807227331-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:41:10.79977-08:00"
     },
     {
       "riftbound_id": "unl-127p-219",
@@ -4517,8 +4525,8 @@
       "name": "Vicious Snapjaws",
       "number": "129/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:20:08.099071782-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:39:18.441722-08:00"
     },
     {
       "riftbound_id": "unl-130-219",
@@ -4605,16 +4613,16 @@
       "name": "Bandle Soldier",
       "number": "151/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:06:09.139514464-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:38:24.070214-08:00"
     },
     {
       "riftbound_id": "unl-152-219",
       "name": "Black Rose Dignitary",
       "number": "152/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:18:07.686626249-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:40:54.813133-08:00"
     },
     {
       "riftbound_id": "unl-153-219",
@@ -4629,56 +4637,56 @@
       "name": "Crimson Pigeons",
       "number": "154/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:25:20.224961772-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:41:14.968502-08:00"
     },
     {
       "riftbound_id": "unl-155-219",
       "name": "Heroic Charge",
       "number": "155/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:05:07.747524791-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:17.240945-08:00"
     },
     {
       "riftbound_id": "unl-156-219",
       "name": "Loyal Poro",
       "number": "156/219",
       "set_id": "UNL",
-      "quantity": 2,
-      "updated_at": "2026-08-23T14:19:03.884207285-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:39:21.140774-08:00"
     },
     {
       "riftbound_id": "unl-157-219",
       "name": "Scrutinizing Sergeant",
       "number": "157/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:51:10.589868378-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:44.072394-08:00"
     },
     {
       "riftbound_id": "unl-158-219",
       "name": "Shepherd's Heirloom",
       "number": "158/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T13:56:37.583806889-07:00"
+      "quantity": 3,
+      "updated_at": "2026-12-21T15:40:48.636817-08:00"
     },
     {
       "riftbound_id": "unl-159-219",
       "name": "Soul Harvest",
       "number": "159/219",
       "set_id": "UNL",
-      "quantity": 3,
-      "updated_at": "2026-08-23T14:22:13.268271051-07:00"
+      "quantity": 4,
+      "updated_at": "2026-12-21T15:41:21.484426-08:00"
     },
     {
       "riftbound_id": "unl-160-219",
       "name": "Ultrasoft Poro",
       "number": "160/219",
       "set_id": "UNL",
-      "quantity": 1,
-      "updated_at": "2026-08-23T14:06:20.475619903-07:00"
+      "quantity": 2,
+      "updated_at": "2026-12-21T15:39:39.22897-08:00"
     },
     {
       "riftbound_id": "unl-161-219",
