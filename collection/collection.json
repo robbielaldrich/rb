@@ -1,14 +1,6 @@
 {
   "cards": [
     {
-      "riftbound_id": "ogn-001-298",
-      "name": "Blazing Scorcher",
-      "number": "1/298",
-      "set_id": "OGN",
-      "quantity": 1,
-      "updated_at": "2026-12-31T06:42:09.530531607Z"
-    },
-    {
       "riftbound_id": "ogn-003-298",
       "name": "Chemtech Enforcer",
       "number": "3/298",
