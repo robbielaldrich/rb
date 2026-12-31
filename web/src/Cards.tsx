@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { Card, Owned } from "./api";
+import { CardFilters, noFilters, passes, type Filters } from "./filters";
 import { CardSheet, normalize, Stepper, thumb, type Change } from "./card";
 
 const PAGE = 50;
@@ -9,22 +10,22 @@ interface Props {
   owned: Owned;
   query: string;
   setQuery: (q: string) => void;
+  filters: Filters;
+  setFilters: (f: Filters) => void;
   change: Change;
 }
 
-export function Cards({ cards, owned, query, setQuery, change }: Props) {
+export function Cards({ cards, owned, query, setQuery, filters, setFilters, change }: Props) {
   const [onlyOwned, setOnlyOwned] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [openID, setOpenID] = useState<string | null>(null);
   const deferred = useDeferredValue(query);
 
-  // Set, domain and rarity are searched along with the name, so "ven chaos"
-  // narrows to a pile the way `just collect VEN chaos` does.
   const index = useMemo(
     () =>
       (cards ?? []).map((card) => ({
         card,
-        text: normalize([card.name, card.set, card.rarity, ...(card.domains ?? [])].join(" ")),
+        text: normalize(card.name),
         number: card.number.split("/")[0]!.toLowerCase(),
       })),
     [cards],
@@ -32,9 +33,11 @@ export function Cards({ cards, owned, query, setQuery, change }: Props) {
 
   const found = useMemo(() => {
     const terms = normalize(deferred).split(" ").filter(Boolean);
-    if (terms.length === 0) return index;
-    return index.filter(({ text, number }) => terms.every((t) => (/^\d/.test(t) ? number === t : text.includes(t))));
-  }, [index, deferred]);
+    return index.filter(
+      ({ card, text, number }) =>
+        passes(card, filters) && terms.every((t) => (/^\d/.test(t) ? number === t : text.includes(t))),
+    );
+  }, [index, deferred, filters]);
 
   // Which cards count as owned is settled when the list is drawn up rather
   // than on every tap, so a card taken down to none stays put to be tapped
@@ -47,10 +50,11 @@ export function Cards({ cards, owned, query, setQuery, change }: Props) {
     [found, onlyOwned, loaded],
   );
 
-  useEffect(() => setLimit(PAGE), [deferred, onlyOwned]);
+  useEffect(() => setLimit(PAGE), [deferred, onlyOwned, filters]);
 
   const held = useMemo(() => Object.values(owned).filter((n) => n > 0).length, [owned]);
-  const searching = deferred.trim() !== "" || onlyOwned;
+  const filtered = onlyOwned || Object.values(filters).some(Boolean);
+  const searching = deferred.trim() !== "" || filtered;
   const open = openID ? cards?.find((c) => c.id === openID) : undefined;
 
   return (
@@ -60,7 +64,7 @@ export function Cards({ cards, owned, query, setQuery, change }: Props) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Name, set, domain, rarity"
+          placeholder="Name or number"
           aria-label="Search cards"
           autoCapitalize="none"
           autoCorrect="off"
@@ -71,12 +75,18 @@ export function Cards({ cards, owned, query, setQuery, change }: Props) {
           Owned
         </button>
       </div>
-      <p className="muted">
+      <CardFilters cards={cards ?? []} value={filters} onChange={setFilters} />
+      <p className="muted count">
         {!cards
           ? "Loading cards…"
           : searching
             ? `${matches.length} ${matches.length === 1 ? "match" : "matches"}`
             : `${held} of ${cards.length} printings in the collection`}
+        {filtered && (
+          <button className="link" onClick={() => (setFilters(noFilters), setOnlyOwned(false))}>
+            Clear filters
+          </button>
+        )}
       </p>
       <ul className="cards">
         {matches.slice(0, limit).map(({ card }) => (

@@ -187,6 +187,27 @@ func TestRemoveCard(t *testing.T) {
 	}
 }
 
+// Adding a card and taking it away again leaves nothing to commit, and the
+// page is told so rather than that something was saved.
+func TestEditsThatCancelOut(t *testing.T) {
+	f, st, h := setup(t)
+	send(t, h, "POST", "/api/collection/ogn-004-298", `{"delta":1}`, 200)
+	send(t, h, "POST", "/api/collection/ogn-004-298", `{"delta":-1}`, 200)
+	if err := st.save(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if s := st.status(); len(f.messages) != 0 || !s.Unchanged || s.SavedAt != nil || s.Pending != 0 {
+		t.Errorf("commits = %q, status = %+v; want none, unchanged", f.messages, s)
+	}
+	send(t, h, "POST", "/api/collection/ogn-004-298", `{"delta":1}`, 200)
+	if err := st.save(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if s := st.status(); len(f.messages) != 1 || s.Unchanged || s.SavedAt == nil {
+		t.Errorf("commits = %q, status = %+v; want one, saved", f.messages, s)
+	}
+}
+
 func TestDecks(t *testing.T) {
 	f, st, h := setup(t)
 	list := `{"text":"MainDeck:\n2 Cleave\n","name":"my deck"}`

@@ -3,6 +3,7 @@ import { api, message, type Card, type Owned, type Status } from "./api";
 import { Cards } from "./Cards";
 import { Collection } from "./Collection";
 import { Decks } from "./Decks";
+import { noFilters } from "./filters";
 import { Rules } from "./Rules";
 
 const TABS = [
@@ -23,6 +24,7 @@ export function App() {
   const [cards, setCards] = useState<Card[] | null>(null);
   const [owned, setOwned] = useState<Owned>({});
   const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState(noFilters);
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState("");
   // Taps not answered yet. While there are any, a count from the server may
@@ -101,6 +103,8 @@ export function App() {
 
   const find = useCallback((name: string) => {
     setQuery(name);
+    // Or a filter left on would hide the very card being looked for.
+    setFilters(noFilters);
     location.hash = "cards";
   }, []);
 
@@ -118,7 +122,15 @@ export function App() {
       <main>
         <section hidden={tab !== "cards"}>
           {opened.has("cards") && (
-            <Cards cards={cards} owned={owned} query={query} setQuery={setQuery} change={change} />
+            <Cards
+              cards={cards}
+              owned={owned}
+              query={query}
+              setQuery={setQuery}
+              filters={filters}
+              setFilters={setFilters}
+              change={change}
+            />
           )}
         </section>
         <section hidden={tab !== "decks"}>
@@ -152,5 +164,6 @@ function SyncStatus({ status }: { status: Status | null }) {
     );
   if (status.saving && status.pending > 0) return <span className="sync" role="status">Saving to GitHub…</span>;
   if (status.pending > 0) return <span className="sync" role="status">{status.pending} to save</span>;
+  if (status.unchanged) return <span className="sync" role="status">No changes to save</span>;
   return status.saved_at ? <span className="sync good" role="status">Saved to GitHub</span> : null;
 }

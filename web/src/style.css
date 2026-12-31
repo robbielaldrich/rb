@@ -128,9 +128,12 @@ progress::-moz-progress-bar { background: var(--good); }
 .named img.landscape { width: 100%; max-width: 16rem; }
 .credit { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 
-.row select { flex: 1; width: auto; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .5rem 0; }
-.filters select { min-width: 0; }
+.filters.three { grid-template-columns: repeat(3, 1fr); }
+.filters select { min-width: 0; padding-inline: .5rem; }
+.filters select.on { border-color: var(--accent); color: var(--accent); }
+.count { display: flex; align-items: center; justify-content: space-between; min-height: 2rem; margin: .5rem 0; }
+.row > p { margin: 0; }
 
 .guide { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .4rem; align-items: start; }
 .guide button { position: relative; min-height: 0; padding: 0; border: 0; border-radius: .3rem; overflow: hidden; }

@@ -62,12 +62,13 @@ type store struct {
 	// can't put back a version of a file older than one just committed.
 	syncing sync.Mutex
 
-	mu      sync.Mutex
-	docs    map[string]*doc
-	saving  bool
-	savedAt time.Time
-	lastErr error
-	edited  chan struct{}
+	mu        sync.Mutex
+	docs      map[string]*doc
+	saving    bool
+	savedAt   time.Time
+	unchanged bool
+	lastErr   error
+	edited    chan struct{}
 }
 
 func newStore(gh *github, saveAfter, refresh time.Duration) *store {
@@ -126,13 +127,16 @@ type status struct {
 	Pending int        `json:"pending"`
 	Saving  bool       `json:"saving"`
 	SavedAt *time.Time `json:"saved_at"`
-	Error   string     `json:"error"`
+	// Unchanged says the last edits undid one another, so that there was
+	// nothing to commit.
+	Unchanged bool   `json:"unchanged"`
+	Error     string `json:"error"`
 }
 
 func (s *store) status() status {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	st := status{Saving: s.saving}
+	st := status{Saving: s.saving, Unchanged: s.unchanged}
 	for _, d := range s.docs {
 		st.Pending += len(d.pending)
 	}
@@ -226,14 +230,21 @@ func (s *store) save(ctx context.Context) error {
 	defer s.setSaving(false)
 
 	var errs []error
+	saved := false
 	for _, path := range paths {
-		if err := s.saveDoc(ctx, path); err != nil {
+		committed, err := s.saveDoc(ctx, path)
+		if err != nil {
 			errs = append(errs, fmt.Errorf("failed to save %s: %w", path, err))
 		}
+		saved = saved || committed
 	}
 	err := errors.Join(errs...)
 	s.mu.Lock()
 	s.lastErr = err
+	s.unchanged = !saved
+	if saved {
+		s.savedAt = time.Now()
+	}
 	s.mu.Unlock()
 	return err
 }
@@ -244,7 +255,9 @@ func (s *store) setSaving(on bool) {
 	s.mu.Unlock()
 }
 
-func (s *store) saveDoc(ctx context.Context, path string) error {
+// saveDoc commits the edits waiting on one file, and reports whether they came
+// to anything to commit.
+func (s *store) saveDoc(ctx context.Context, path string) (committed bool, err error) {
 	for range maxAttempts {
 		// Edits can go on arriving while the commit is being made, so what is
 		// committed is the ones waiting now, and only those are crossed off.
@@ -253,12 +266,12 @@ func (s *store) saveDoc(ctx context.Context, path string) error {
 		base, batch := d.base, d.pending[:len(d.pending):len(d.pending)]
 		s.mu.Unlock()
 		if len(batch) == 0 {
-			return nil
+			return false, nil
 		}
 
 		data, err := replay(base.data, batch)
 		if err != nil {
-			return err
+			return false, err
 		}
 
 		next := base
@@ -267,25 +280,24 @@ func (s *store) saveDoc(ctx context.Context, path string) error {
 			sha, err := s.gh.put(ctx, path, data, base.sha, message)
 			if errors.Is(err, errConflict) {
 				if err := s.reload(ctx, path); err != nil {
-					return err
+					return false, err
 				}
 				continue
 			} else if err != nil {
-				return err
+				return false, err
 			}
 			log.Printf("committed %s: %s", path, strings.SplitN(message, "\n", 2)[0])
-			next = remoteFile{data: data, sha: sha}
+			next, committed = remoteFile{data: data, sha: sha}, true
 		}
 
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		d.base = next
 		d.pending = d.pending[len(batch):]
-		s.savedAt = time.Now()
 		d.view, err = replay(d.base.data, d.pending)
-		return err
+		return committed, err
 	}
-	return errConflict
+	return false, errConflict
 }
 
 // replay makes a run of changes to a file, in order.

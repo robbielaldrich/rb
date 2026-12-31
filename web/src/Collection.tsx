@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, message, type Card, type Owned, type SetRow, type Tally } from "./api";
+import { CardFilters, noFilters, passes } from "./filters";
 import { CardSheet, thumb, type Change } from "./card";
 
 // Truncated, not rounded, to match what `rb collection-stats` prints.
@@ -29,25 +30,22 @@ export function Collection({ active, cards, owned, change }: Props) {
 // cards those are, where the progress bars only say how many. One set at a
 // time, since the whole catalog is over a thousand pictures.
 function Guide({ cards, owned, change }: { cards: Card[]; owned: Owned; change: Change }) {
-  const sets = useMemo(() => [...new Set(cards.map((c) => c.set))], [cards]);
-  const [picked, setPicked] = useState("");
+  const [picked, setPicked] = useState(noFilters);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [openID, setOpenID] = useState<string | null>(null);
-  const set = picked || sets[0];
-  const inSet = cards.filter((c) => c.set === set);
+  const filters = { ...picked, set: picked.set || (cards[0]?.set ?? "") };
+  const inSet = cards.filter((c) => passes(c, filters));
   const held = (c: Card) => owned[c.id] ?? 0;
   const shown = onlyMissing ? inSet.filter((c) => held(c) === 0) : inSet;
   const open = openID ? cards.find((c) => c.id === openID) : undefined;
 
   return (
     <>
+      <CardFilters cards={cards} value={filters} onChange={setPicked} oneSet />
       <div className="row">
-        <select value={set} onChange={(e) => setPicked(e.target.value)} aria-label="Set">
-          {sets.map((s) => <option key={s}>{s}</option>)}
-        </select>
+        <p className="muted what">{inSet.filter((c) => held(c) > 0).length} of {inSet.length} printings held</p>
         <button className="chip" aria-pressed={onlyMissing} onClick={() => setOnlyMissing((v) => !v)}>Missing only</button>
       </div>
-      <p className="muted">{inSet.filter((c) => held(c) > 0).length} of {inSet.length} printings held</p>
       <div className="guide">
         {shown.map((c) => (
           <button

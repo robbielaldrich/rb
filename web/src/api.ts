@@ -71,6 +71,7 @@ export interface Status {
   pending: number;
   saving: boolean;
   saved_at: string | null;
+  unchanged: boolean;
   error: string;
 }
 
