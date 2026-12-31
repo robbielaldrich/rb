@@ -36,13 +36,14 @@ validate set="":
 build-web:
     cd web && npm ci --no-audit --no-fund && npm run build
 
-# run the web app in the foreground, to open from a phone over Tailscale: http://<machine>:8080
+# run the web app in the foreground, at http://localhost:8080
+# it has no login, so it only answers this machine; `sudo tailscale serve --bg 8080` puts it on the tailnet over https
 # needs a GitHub token that can write this repo's contents in ~/.config/rb/github-token
-serve addr=":8080": build-web
+serve addr="127.0.0.1:8080": build-web
     go run ./cmd/serve -addr {{addr}}
 
 # keep the web app up as a systemd user service that starts at boot and restarts on failure; rerun to pick up changes
-install-service addr=":8080": build-web
+install-service addr="127.0.0.1:8080": build-web
     #!/usr/bin/env bash
     set -euo pipefail
     bin="$HOME/.local/bin/rb-serve"
