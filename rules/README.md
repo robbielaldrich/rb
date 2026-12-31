@@ -2,7 +2,7 @@
 
 174 tricky Riftbound interactions — damage vs. Might, focus and the chain,
 showdown cleanup, Deathknell ordering, targeting legality — each traced to a
-numbered Core Rules citation. Served as the **Rules** tab of `../index.html`.
+numbered Core Rules citation. Served as the **Rules** tab of the web app, `../web/src/Rules.tsx`.
 
 `rulings.json` is the source of truth. The tab fetches it lazily, the first time
 the tab is opened, and groups it by topic; entries must stay sorted so that all
@@ -61,7 +61,7 @@ chain resolves.
 The FAQ content is **CC BY-SA 4.0**, and this repo and its Pages site are
 public, so that redistribution is live: attribution and the licence are shown in
 the Rules tab itself, and share-alike binds anyone who takes the dataset onward.
-Keep the credit line in `index.html` if you rework the tab. `anki-review.json`
+Keep the credit line in `web/src/Rules.tsx` if you rework the tab. `anki-review.json`
 and the deck built from it are derived from that content as well, so
 share-alike follows them into this repo.
 
