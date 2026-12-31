@@ -33,8 +33,7 @@ func bind(cmd string, fs *flag.FlagSet) func() error {
 	case "collect":
 		catalogFile := fs.String("catalog-file", "cards/cards.json", "card catalog to search (cards.json)")
 		collectionFile := fs.String("collection-file", "collection/collection.json", "collection file to read and write")
-		dataFile := fs.String("json-out", "collection/collection-stats-result.json", "file to leave the summary data in for the collection page on exit, or \"\" to leave none")
-		return func() error { return collect(*collectionFile, *catalogFile, *dataFile, fs.Args()) }
+		return func() error { return collect(*collectionFile, *catalogFile, fs.Args()) }
 
 	case "validate":
 		collectionFile := fs.String("collection-file", "collection/collection.json", "collection file to check and correct")
@@ -48,8 +47,7 @@ func bind(cmd string, fs *flag.FlagSet) func() error {
 	case "collection-stats":
 		catalogFile := fs.String("catalog-file", "cards/cards.json", "card catalog to measure the collection against")
 		collectionFile := fs.String("collection-file", "collection/collection.json", "collection file to read")
-		dataFile := fs.String("json-out", "collection/collection-stats-result.json", "file to leave the summary data in for the collection page, or \"\" to leave none")
-		return func() error { return collectionStats(*collectionFile, *catalogFile, *dataFile) }
+		return func() error { return collectionStats(*collectionFile, *catalogFile) }
 
 	case "missing":
 		catalogFile := fs.String("catalog-file", "cards/cards.json", "card catalog to measure the collection against")
@@ -186,8 +184,8 @@ func downloadCards(outDir string, images bool, concurrency int) error {
 	return nil
 }
 
-func collect(collectionFile, catalogFile, dataFile string, filters []string) error {
-	if err := collection.RunEditor(collectionFile, catalogFile, dataFile, filters); err != nil {
+func collect(collectionFile, catalogFile string, filters []string) error {
+	if err := collection.RunEditor(collectionFile, catalogFile, filters); err != nil {
 		return fmt.Errorf("failed to run editor: %w", err)
 	}
 	return nil
@@ -200,8 +198,8 @@ func validate(collectionFile, setID string) error {
 	return nil
 }
 
-func collectionStats(collectionFile, catalogFile, dataFile string) error {
-	if err := collection.RunStats(collectionFile, catalogFile, dataFile); err != nil {
+func collectionStats(collectionFile, catalogFile string) error {
+	if err := collection.RunStats(collectionFile, catalogFile); err != nil {
 		return fmt.Errorf("failed to show the collection stats: %w", err)
 	}
 	return nil

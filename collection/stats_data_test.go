@@ -2,8 +2,6 @@ package collection
 
 import (
 	"encoding/json"
-	"os"
-	"path/filepath"
 	"testing"
 
 	"rb/cards"
@@ -51,17 +49,12 @@ func TestTotalRowAddsTheSetsUp(t *testing.T) {
 	}
 }
 
-func TestWriteStatsDataRoundTrips(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "stats.json")
-	if err := writeStatsData(path, summarise(statsCards(), &collection{
+func TestStatsDataRoundTrips(t *testing.T) {
+	data, err := encodeStatsData(summarise(statsCards(), &collection{
 		Cards: []collectedCard{{RiftboundID: "ven-001-166", Quantity: 2}},
-	})); err != nil {
-		t.Fatalf("failed to write the summary data: %v", err)
-	}
-
-	data, err := os.ReadFile(path)
+	}))
 	if err != nil {
-		t.Fatalf("failed to read the summary data back: %v", err)
+		t.Fatalf("failed to encode the summary data: %v", err)
 	}
 	var got statsData
 	if err := json.Unmarshal(data, &got); err != nil {

@@ -5,10 +5,8 @@ import (
 	"fmt"
 )
 
-// The summary is written twice: once as the text a terminal shows, and once as
-// the JSON behind it. The text is a tabwriter grid whose columns are sized to
-// the widest set label, so it can't be parsed back reliably — anything that
-// wants the numbers as data reads this instead of the table it mirrors.
+// statsData is the summary as the web app reads it: the same numbers the
+// terminal shows as a table.
 type statsData struct {
 	Sets  []setData `json:"sets"`
 	Total setData   `json:"total"`
@@ -53,23 +51,15 @@ func row(s setStats) setData {
 	}
 }
 
-func writeStatsData(path string, sets []setStats) error {
-	data, err := encodeStatsData(sets)
-	if err != nil {
-		return err
-	}
-	return writeFile(path, data)
-}
-
 func encodeStatsData(sets []setStats) ([]byte, error) {
 	out := statsData{Sets: make([]setData, len(sets)), Total: row(totals(sets))}
 	for i, s := range sets {
 		out.Sets[i] = row(s)
 	}
 
-	data, err := json.MarshalIndent(out, "", "  ")
+	data, err := json.Marshal(out)
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal the summary data: %w", err)
 	}
-	return append(data, '\n'), nil
+	return data, nil
 }

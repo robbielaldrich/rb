@@ -9,12 +9,11 @@ import (
 	"rb/cards"
 )
 
-// RunStats loads the catalog and collection, leaves the summary data file
-// for the collection page where asked, and shows the results in a small
+// RunStats loads the catalog and collection and shows the results in a small
 // terminal viewer: one row per set plus a totals row, with a card selected to
 // drill into what it is missing along either axis — set completion (any copy
 // at all) or playset completion (the three a deck can run).
-func RunStats(collectionPath, catalogPath, dataPath string) error {
+func RunStats(collectionPath, catalogPath string) error {
 	coll, err := load(collectionPath)
 	if err != nil {
 		return fmt.Errorf("failed to load collection: %w", err)
@@ -26,11 +25,6 @@ func RunStats(collectionPath, catalogPath, dataPath string) error {
 	}
 
 	sets := summarise(cs, coll)
-	if dataPath != "" {
-		if err := writeStatsData(dataPath, sets); err != nil {
-			return fmt.Errorf("failed to write the summary data: %w", err)
-		}
-	}
 
 	var buf bytes.Buffer
 	writeStats(&buf, sets)

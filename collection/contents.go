@@ -43,8 +43,8 @@ func OwnedIn(data []byte) (map[string]int, error) {
 	return c.quantities(), nil
 }
 
-// SummaryData measures the collection against the catalog set by set, as the
-// JSON `rb collection-stats` leaves in collection-stats-result.json.
+// SummaryData measures the collection against the catalog set by set, as JSON:
+// the numbers `rb collection-stats` shows.
 func SummaryData(cs []cards.Card, data []byte) ([]byte, error) {
 	c, err := decode(data)
 	if err != nil {
