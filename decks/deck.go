@@ -205,9 +205,17 @@ func loadRegistry(path string) (*registry, error) {
 		return nil, fmt.Errorf("failed to read %s: %w", path, err)
 	}
 
+	r, err := decodeRegistry(data)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+	}
+	return r, nil
+}
+
+func decodeRegistry(data []byte) (*registry, error) {
 	var r registry
 	if err := json.Unmarshal(data, &r); err != nil {
-		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+		return nil, err
 	}
 	// Decks registered before IDs existed are given one here, and keep it
 	// from the next save on.
@@ -255,11 +263,20 @@ func (r *registry) duplicate(d Deck) (Deck, bool) {
 }
 
 func (r *registry) save(path string) error {
+	data, err := r.encode()
+	if err != nil {
+		return err
+	}
+	return writeFile(path, data)
+}
+
+// encode renders the register the way it is kept on disk.
+func (r *registry) encode() ([]byte, error) {
 	data, err := json.MarshalIndent(r, "", "  ")
 	if err != nil {
-		return fmt.Errorf("failed to marshal the deck register: %w", err)
+		return nil, fmt.Errorf("failed to marshal the deck register: %w", err)
 	}
-	return writeFile(path, append(data, '\n'))
+	return append(data, '\n'), nil
 }
 
 // writeFile writes a file atomically, so an interrupted write can't leave a

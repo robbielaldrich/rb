@@ -54,6 +54,14 @@ func row(s setStats) setData {
 }
 
 func writeStatsData(path string, sets []setStats) error {
+	data, err := encodeStatsData(sets)
+	if err != nil {
+		return err
+	}
+	return writeFile(path, data)
+}
+
+func encodeStatsData(sets []setStats) ([]byte, error) {
 	out := statsData{Sets: make([]setData, len(sets)), Total: row(totals(sets))}
 	for i, s := range sets {
 		out.Sets[i] = row(s)
@@ -61,7 +69,7 @@ func writeStatsData(path string, sets []setStats) error {
 
 	data, err := json.MarshalIndent(out, "", "  ")
 	if err != nil {
-		return fmt.Errorf("failed to marshal the summary data: %w", err)
+		return nil, fmt.Errorf("failed to marshal the summary data: %w", err)
 	}
-	return writeFile(path, append(data, '\n'))
+	return append(data, '\n'), nil
 }

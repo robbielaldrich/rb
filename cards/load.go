@@ -23,9 +23,19 @@ func Load(path string) ([]Card, error) {
 		return nil, fmt.Errorf("failed to read %s: %w", path, err)
 	}
 
+	cs, err := Parse(data)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+	}
+	return cs, nil
+}
+
+// Parse reads the contents of cards.json, deduplicated and sorted the way Load
+// returns it, for a caller that holds the file somewhere other than on disk.
+func Parse(data []byte) ([]Card, error) {
 	var all []Card
 	if err := json.Unmarshal(data, &all); err != nil {
-		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+		return nil, err
 	}
 
 	newest := make(map[string]Card, len(all))

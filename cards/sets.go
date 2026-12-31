@@ -47,9 +47,18 @@ func LoadSets(path string) ([]Set, error) {
 		return nil, fmt.Errorf("failed to read %s: %w", path, err)
 	}
 
+	sets, err := ParseSets(data)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+	}
+	return sets, nil
+}
+
+// ParseSets reads the contents of sets.json.
+func ParseSets(data []byte) ([]Set, error) {
 	var sets []Set
 	if err := json.Unmarshal(data, &sets); err != nil {
-		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
+		return nil, err
 	}
 	return sets, nil
 }

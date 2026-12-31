@@ -162,11 +162,18 @@ func load(path string) (*collection, error) {
 		return nil, fmt.Errorf("failed to read %s: %w", path, err)
 	}
 
-	var c collection
-	if err := json.Unmarshal(data, &c); err != nil {
+	c, err := decode(data)
+	if err != nil {
 		return nil, fmt.Errorf("failed to parse %s: %w", path, err)
 	}
+	return c, nil
+}
 
+func decode(data []byte) (*collection, error) {
+	var c collection
+	if err := json.Unmarshal(data, &c); err != nil {
+		return nil, err
+	}
 	return &c, nil
 }
 
@@ -200,6 +207,15 @@ func (c *collection) set(card cards.Card, qty int, now time.Time) {
 
 // save writes the collection out, sorted, so the file stays diffable.
 func (c *collection) save(path string) error {
+	data, err := c.encode()
+	if err != nil {
+		return err
+	}
+	return writeFile(path, data)
+}
+
+// encode renders the collection the way it is kept on disk.
+func (c *collection) encode() ([]byte, error) {
 	sorted := slices.Clone(c.Cards)
 	slices.SortFunc(sorted, func(a, b collectedCard) int {
 		if n := cmp.Compare(a.SetID, b.SetID); n != 0 {
@@ -210,9 +226,9 @@ func (c *collection) save(path string) error {
 
 	data, err := json.MarshalIndent(collection{Cards: sorted}, "", "  ")
 	if err != nil {
-		return fmt.Errorf("failed to marshal collection: %w", err)
+		return nil, fmt.Errorf("failed to marshal collection: %w", err)
 	}
-	return writeFile(path, append(data, '\n'))
+	return append(data, '\n'), nil
 }
 
 // writeFile writes a file atomically, so an interrupted write can't leave a
